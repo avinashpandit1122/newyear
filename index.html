@@ -74,6 +74,124 @@
   <!-- Live Canvas: Drifting Sakura Petals + Pastel Fireworks & Hearts -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
+  <!-- Pre-Midnight New Year 2027 Countdown Stage (shown until 2027-01-01 00:00:00) -->
+  <section id="countdown-screen" class="countdown-screen" aria-labelledby="cd-heading" hidden>
+    <div class="cd-stage">
+      <!-- Cute Male Character (Left of Countdown) -->
+      <div class="cd-char cd-boy" aria-hidden="true">
+        <span class="cd-mini-heart ch1">♥</span>
+        <span class="cd-mini-heart ch2">✦</span>
+        <svg viewBox="0 0 140 170" fill="none">
+          <!-- Soft shadow -->
+          <ellipse cx="70" cy="158" rx="34" ry="7" fill="rgba(184, 59, 110, 0.14)"/>
+          <!-- Body / Cozy pastel sweater -->
+          <path d="M40 148 C40 116, 48 106, 70 106 C92 106, 100 116, 100 148 Z" fill="#9fc5ff" stroke="#ffffff" stroke-width="3"/>
+          <path d="M56 108 Q70 118 84 108" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Tiny sweater heart -->
+          <path d="M70 133 C65 129.5, 64 125.5, 67 123.5 C68.8 122.3, 69.8 124, 70 125 C70.2 124, 71.2 122.3, 73 123.5 C76 125.5, 75 129.5, 70 133Z" fill="#ff7eb2"/>
+          <!-- Waving / heart-holding arm -->
+          <path class="cd-arm-wave" d="M95 120 C110 114, 118 102, 114 94" stroke="#ffe0cc" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="114" cy="94" r="5.5" fill="#ffe0cc"/>
+          <!-- Neck -->
+          <rect x="63" y="96" width="14" height="14" rx="6" fill="#ffe0cc"/>
+          <!-- Head -->
+          <circle cx="70" cy="70" r="34" fill="#ffe5d4" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Ears -->
+          <circle cx="36" cy="73" r="6.5" fill="#ffe0cc"/>
+          <circle cx="104" cy="73" r="6.5" fill="#ffe0cc"/>
+          <!-- Cute messy hair -->
+          <path d="M35 68 C33 40, 52 24, 72 25 C94 26, 107 42, 105 68 C100 54, 92 48, 84 52 C78 44, 65 44, 58 53 C50 48, 40 54, 35 68Z" fill="#3a2832"/>
+          <path d="M55 32 Q68 22 82 30" stroke="#57404d" stroke-width="3" stroke-linecap="round"/>
+          <!-- Rosy cheeks -->
+          <ellipse cx="51" cy="79" rx="6" ry="3.5" fill="#ff9ec2" opacity="0.65"/>
+          <ellipse cx="89" cy="79" rx="6" ry="3.5" fill="#ff9ec2" opacity="0.65"/>
+          <!-- Sparkling eyes (blink group) -->
+          <g class="cd-eyes">
+            <circle cx="57" cy="70" r="4.8" fill="#2d1c24"/>
+            <circle cx="58.6" cy="68.3" r="1.7" fill="#ffffff"/>
+            <circle cx="83" cy="70" r="4.8" fill="#2d1c24"/>
+            <circle cx="84.6" cy="68.3" r="1.7" fill="#ffffff"/>
+          </g>
+          <!-- Sweet smile -->
+          <path d="M64 81 Q70 86 76 81" stroke="#b85a73" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Center Reverse Countdown Card -->
+      <div class="cd-card" id="cd-card">
+        <span class="lock-pill">New Year 2027 Countdown</span>
+        <h1 class="cd-title" id="cd-heading">Almost Time, <span id="cd-to">Soniya 🥀🤍</span></h1>
+        <p class="cd-datetime" id="cd-datetime" aria-live="off">--</p>
+
+        <div class="cd-grid" role="timer" aria-label="Countdown to New Year 2027">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+
+        <p class="cd-note">Your keepsake lock opens right at midnight ✨</p>
+      </div>
+
+      <!-- Cute Female Character (Right of Countdown) -->
+      <div class="cd-char cd-girl" aria-hidden="true">
+        <span class="cd-mini-heart ch1">♥</span>
+        <span class="cd-mini-heart ch2">♡</span>
+        <svg viewBox="0 0 140 170" fill="none">
+          <!-- Soft shadow -->
+          <ellipse cx="70" cy="158" rx="34" ry="7" fill="rgba(184, 59, 110, 0.14)"/>
+          <!-- Back hair -->
+          <path d="M32 68 C26 98, 30 124, 42 132 L98 132 C110 124, 114 98, 108 68 Z" fill="#472d38"/>
+          <!-- Body / Cute pastel pink dress -->
+          <path d="M40 148 C42 116, 50 106, 70 106 C90 106, 98 116, 100 148 Z" fill="#ff9ec8" stroke="#ffffff" stroke-width="3"/>
+          <path d="M55 108 Q70 118 85 108" stroke="#fff2f7" stroke-width="3" stroke-linecap="round"/>
+          <!-- Tiny ribbon -->
+          <circle cx="70" cy="117" r="3.5" fill="#fff9fb"/>
+          <!-- Waving / shy hand -->
+          <path class="cd-arm-wave" d="M45 120 C30 114, 22 102, 26 94" stroke="#ffe0cc" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="26" cy="94" r="5.5" fill="#ffe0cc"/>
+          <!-- Neck -->
+          <rect x="63" y="96" width="14" height="14" rx="6" fill="#ffe0cc"/>
+          <!-- Head -->
+          <circle cx="70" cy="70" r="33" fill="#ffe7d8" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Front hair / bangs -->
+          <path d="M36 68 C37 40, 54 26, 70 26 C86 26, 103 40, 104 68 C96 52, 85 48, 74 54 C64 46, 50 50, 36 68Z" fill="#472d38"/>
+          <!-- Cute pink hair bow -->
+          <path d="M92 38 C86 30, 78 34, 84 42 C87 45, 92 43, 92 38Z" fill="#ff6fa6" stroke="#ffffff" stroke-width="1.8"/>
+          <path d="M92 38 C98 30, 106 34, 100 42 C97 45, 92 43, 92 38Z" fill="#ff6fa6" stroke="#ffffff" stroke-width="1.8"/>
+          <circle cx="92" cy="39" r="3" fill="#ffd8e8"/>
+          <!-- Rosy cheeks -->
+          <ellipse cx="51" cy="79" rx="6.2" ry="3.6" fill="#ff8eb9" opacity="0.7"/>
+          <ellipse cx="89" cy="79" rx="6.2" ry="3.6" fill="#ff8eb9" opacity="0.7"/>
+          <!-- Sparkling eyes (blink group) -->
+          <g class="cd-eyes">
+            <circle cx="57" cy="70" r="4.8" fill="#2d1c24"/>
+            <circle cx="58.6" cy="68.3" r="1.7" fill="#ffffff"/>
+            <circle cx="83" cy="70" r="4.8" fill="#2d1c24"/>
+            <circle cx="84.6" cy="68.3" r="1.7" fill="#ffffff"/>
+          </g>
+          <!-- Sweet smile -->
+          <path d="M64 81 Q70 86 76 81" stroke="#c25274" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
   <!-- Soft Pastel Keepsake Lock Screen -->
   <section id="lock-screen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-heading">
     <div class="lock-card" id="lock-card">

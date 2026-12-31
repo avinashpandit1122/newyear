@@ -57,6 +57,7 @@
   // Fill names & copy safely (textContent only — zero XSS risk!)
   setText('to-name', toName);
   setText('lock-to', toName);
+  setText('cd-to', toName);
   setText('from-name', fromName);
   setText('env-to', toName);
   setText('env-from', fromName);
@@ -777,9 +778,82 @@
   });
 
   /* ========================================================================
+     Pre-Midnight New Year 2027 Countdown Gate
+     ======================================================================== */
+  const cdScreen = document.getElementById('countdown-screen');
+  const cdDatetime = document.getElementById('cd-datetime');
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMins = document.getElementById('cd-mins');
+  const cdSecs = document.getElementById('cd-secs');
+  const lockScreen = document.getElementById('lock-screen');
+
+  const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
+  const newYearTarget = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+  function formatCurrentDateTime(now) {
+    const datePart = now.toLocaleDateString(undefined, {
+      weekday: 'short',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+    const timePart = now.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+    return `${datePart} · ${timePart}`;
+  }
+
+  if (cdScreen && lockScreen) {
+    const initialDiff = newYearTarget - Date.now();
+    if (initialDiff > 0) {
+      cdScreen.hidden = false;
+      lockScreen.hidden = true;
+
+      const updateCountdown = () => {
+        const now = new Date();
+        const diff = newYearTarget - now.getTime();
+        if (cdDatetime) cdDatetime.textContent = formatCurrentDateTime(now);
+
+        if (diff <= 0) {
+          clearInterval(cdTimer);
+          if (cdDays) cdDays.textContent = '00';
+          if (cdHours) cdHours.textContent = '00';
+          if (cdMins) cdMins.textContent = '00';
+          if (cdSecs) cdSecs.textContent = '00';
+          cdScreen.classList.add('is-leaving');
+          setTimeout(() => {
+            cdScreen.hidden = true;
+            lockScreen.hidden = false;
+          }, 580);
+          return;
+        }
+
+        const totalSecs = Math.floor(diff / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        if (cdDays) cdDays.textContent = pad2(days);
+        if (cdHours) cdHours.textContent = pad2(hours);
+        if (cdMins) cdMins.textContent = pad2(mins);
+        if (cdSecs) cdSecs.textContent = pad2(secs);
+      };
+
+      updateCountdown();
+      const cdTimer = setInterval(updateCountdown, 1000);
+    } else {
+      cdScreen.hidden = true;
+      lockScreen.hidden = false;
+    }
+  }
+
+  /* ========================================================================
      Soft Pastel Keepsake Lock Screen (16-08 or 05-11)
      ======================================================================== */
-  const lockScreen = document.getElementById('lock-screen');
   const lockCard = document.getElementById('lock-card');
   const lockError = document.getElementById('lock-error');
   const lockPad = document.getElementById('lock-pad');
