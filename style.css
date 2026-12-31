@@ -2929,3 +2929,147 @@ body.is-low-end .countdown-screen {
     padding: 0.5rem 0.35rem 0.45rem;
   }
 }
+
+/* ==========================================================================
+   100% Mobile Responsiveness (Phones, Small Screens & Short Viewports)
+   ========================================================================== */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.countdown-screen,
+.lock-screen {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .wish-stage {
+    padding: calc(3.5rem + env(safe-area-inset-top)) 0.95rem calc(5.4rem + env(safe-area-inset-bottom));
+  }
+
+  .screen {
+    max-width: 100%;
+  }
+
+  .keepsake-postcard {
+    max-width: 100%;
+  }
+
+  .wa-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .wa-card {
+    width: min(100%, 360px);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.55rem, 6.8vw, 2rem);
+  }
+
+  .btn-row {
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .btn {
+    min-height: 46px;
+    padding: 0.68rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  /* Countdown & Couple on small phones */
+  .cd-grid {
+    gap: 0.22rem;
+  }
+
+  .cd-box {
+    min-width: 46px;
+    padding: 0.45rem 0.28rem 0.4rem;
+    border-radius: 14px;
+  }
+
+  .cd-num {
+    font-size: 1.25rem;
+  }
+
+  .cd-lbl {
+    font-size: 0.6rem;
+  }
+
+  .cd-sep {
+    font-size: 1.1rem;
+  }
+
+  .cd-datetime {
+    font-size: 0.74rem;
+    padding: 0.26rem 0.7rem;
+  }
+
+  .cd-boy,
+  .cd-girl {
+    width: 78px;
+  }
+
+  /* Lock screen on small phones */
+  .lock-card {
+    padding: 1.35rem 1rem 1.25rem;
+    border-radius: 24px;
+  }
+
+  .lock-emblem {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.45rem;
+  }
+
+  .lock-slot {
+    width: 40px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .lock-pad {
+    gap: 0.48rem;
+    max-width: 240px;
+  }
+
+  .lock-key {
+    height: 46px;
+    border-radius: 14px;
+    font-size: 1.15rem;
+  }
+
+  /* Letter & Modal on small phones */
+  .letter-card,
+  .letter-paper {
+    padding: 1.25rem 1rem;
+    max-height: 52dvh;
+  }
+
+  .modal-card {
+    width: min(94vw, 420px);
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-height: 680px) {
+  .countdown-screen,
+  .lock-screen {
+    align-items: start;
+    padding-top: 1rem;
+    padding-bottom: 1.25rem;
+  }
+}
